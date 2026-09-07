@@ -49,21 +49,23 @@ endif()
 #   1. -DSESSION_CPP_LOCAL=<dir> (a CACHE PATH, so the command line actually takes;
 #      a plain set() used to shadow it and the value was silently discarded), or
 #      the SESSION_CPP_LOCAL environment variable
-#   2. ../session_cpp next to this repo - a checkout, or a symlink to one. This is
-#      the wood_project layout (see ../README.md): wood and wood_nano compile the
-#      SAME kernel checkout, so `git pull` there updates both, and the two can
-#      never disagree about what an Element is.
-#   3. a fresh FetchContent clone of GitHub main (CI, wheels)
+#   2. ../session_cpp next to this repo - a plain checkout beside wood_nano.
+#   3. ../session/session_cpp - the wood_research layout (see ../README.md), where the
+#      kernel arrives inside the `session` monorepo it is authored in. wood and
+#      wood_nano compile the SAME kernel checkout, so `git pull` there updates both,
+#      and the two can never disagree about what an Element is.
+#   4. a fresh FetchContent clone of GitHub main (CI, wheels)
 #
 # Use FetchContent_Populate (not _MakeAvailable) so the clone is only a source
 # directory here and add_subdirectory happens below, once, for whichever candidate won.
 set(SESSION_CPP_LOCAL "" CACHE PATH
-    "Local session_cpp checkout; ../session_cpp or a GitHub clone when empty")
+    "Local session_cpp checkout; ../session_cpp, ../session/session_cpp, or a GitHub clone when empty")
 set(SESSION_CPP_DIR "")
 foreach(_candidate IN ITEMS
         "${SESSION_CPP_LOCAL}"
         "$ENV{SESSION_CPP_LOCAL}"
         "${CMAKE_CURRENT_SOURCE_DIR}/../session_cpp"
+        "${CMAKE_CURRENT_SOURCE_DIR}/../session/session_cpp"
         "C:/pc/3_code/code_rust/session/session_cpp")
     if(NOT "${_candidate}" STREQUAL "" AND EXISTS "${_candidate}/CMakeLists.txt")
         get_filename_component(SESSION_CPP_DIR "${_candidate}" REALPATH)

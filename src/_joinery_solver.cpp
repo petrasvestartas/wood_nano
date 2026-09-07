@@ -164,8 +164,8 @@ NB_MODULE(_joinery_solver, m) {
     // search_type : 0 = face_to_face, 1 = cross_joint (default), 2 = both
     //
     // Returns dict:
-    //   "joints"   : list of joint dicts (el_ids, joint_type, joint_area,
-    //                joint_volumes, joint_lines)
+    //   "joints"   : list of joint dicts (el_ids, face_ids, contact_type,
+    //                joint_type, joint_area, joint_volumes, joint_lines)
     //   "elements" : list of element dicts (top_outlines, bottom_outlines,
     //                loft_mesh) — features are populated after detection
     m.def("solve_joinery",
@@ -384,9 +384,14 @@ NB_MODULE(_joinery_solver, m) {
             nb::list py_joints;
             for (const auto& j : joints) {
                 nb::dict jd;
-                jd["el_ids"]     = nb::make_tuple(j.el_ids.first, j.el_ids.second);
+                jd["el_ids"]     = nb::make_tuple(j.contact.element_a, j.contact.element_b);
+                jd["face_ids"]   = nb::make_tuple(j.contact.face_a, j.contact.face_b);
+                // Topology class of the contact (-1 unknown, 0 side-side,
+                // 1 side-top, 2 top-top). Distinct from joint_type, which is
+                // the refined solver code the classification became.
+                jd["contact_type"] = static_cast<int>(j.contact.type);
                 jd["joint_type"] = j.joint_type;
-                jd["joint_area"] = polyline_to_list(j.joint_area);
+                jd["joint_area"] = polyline_to_list(j.contact.area);
 
                 // joint_volumes: up to 4 optional polylines
                 nb::list vols;
