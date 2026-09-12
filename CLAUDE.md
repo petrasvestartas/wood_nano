@@ -31,8 +31,8 @@ writing a Python fallback that will silently produce wrong results.
 # uv dev environment (Python 3.13)
 uv pip install --no-build-isolation -e .
 
-# Rhino Python (Python 3.9, stable ABI)
-"C:/Users/Petras/.rhinocode/py39-rh8/python.exe" -m pip install --no-build-isolation -e .
+# Rhino Python (Python 3.9, stable ABI) - Rhino's embedded interpreter, Windows or macOS
+~/.rhinocode/py39-rh8/python -m pip install --no-build-isolation -e .     # python.exe on Windows
 ```
 
 Both commands build all C++ modules and create a scikit-build-core editable install.
@@ -54,16 +54,21 @@ that are not yet 3.14-clean.
 ## Running anything long: use the guard
 
 **Never launch a solver, benchmark, example or dataset sweep directly.** Run it
-through `tools/run_guarded.ps1`, which applies a wall-clock timeout, a
-kernel-enforced memory cap, and a one-at-a-time check:
+through the guard, which applies a wall-clock timeout, a kernel-enforced memory
+cap, and a one-at-a-time check:
 
+```bash
+tools/run_guarded.sh -t 10 -m 4 -- uv run python examples_session_py/solver/joinery_solver_datasets.py
+```
 ```powershell
 tools/run_guarded.ps1 -FilePath .venv/Scripts/python.exe `
     -Arguments 'examples_session_py/solver/joinery_solver_datasets.py' `
     -TimeoutMinutes 10 -MemoryLimitGB 4
 ```
 
-Defaults are 10 minutes and 4 GB. Exit code 124 means the timeout killed it.
+Defaults are 10 minutes and 4 GB. Exit code 124 means the timeout killed it, 137
+the memory cap, 75 that a copy was already running. The editable build is a
+build too: one `uv pip install -e .` at a time, and never alongside a wood build.
 
 Why this exists: on 2026-08-27 three concurrent copies of wood's
 `main_wood_04_all_datasets.exe` reached 51 GB, 45 GB and 18 GB of committed

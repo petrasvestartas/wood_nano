@@ -19,3 +19,7 @@ serialization/
 mesh_offset_test_dump.json
 *.ai
 src/wood_nano/_build_info.py
+
+# Claude Code per-machine files
+.claude/settings.local.json
+CLAUDE.local.md
