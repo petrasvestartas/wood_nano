@@ -1,5 +1,5 @@
 #include "diamond_mesh.h"
-#include "../wood_chevron.h"
+#include "chevron.h"
 
 #include <nanobind/nanobind.h>
 #include <nanobind/ndarray.h>
