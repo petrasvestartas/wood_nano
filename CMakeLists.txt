@@ -26,7 +26,7 @@ include(FetchContent)
 # We only need the source files — do NOT add_subdirectory(wood) because
 # wood's CMakeLists.txt has local-only paths.
 set(WOOD_LOCAL "${CMAKE_CURRENT_SOURCE_DIR}/../wood")
-if(EXISTS "${WOOD_LOCAL}/src/joinery_solver/wood_main.cpp")
+if(EXISTS "${WOOD_LOCAL}/src/joinery_solver/wood_session.cpp")
     set(WOOD_DIR "${WOOD_LOCAL}")
 else()
     FetchContent_Declare(wood
@@ -315,16 +315,23 @@ nanobind_add_module(_joinery_solver STABLE_ABI NB_STATIC NOMINSIZE
     ${SESSION_CPP_DIR}/src/clipper2/clipper.engine.cpp
     ${SESSION_CPP_DIR}/src/clipper2/clipper.offset.cpp
     ${SESSION_CPP_DIR}/src/clipper2/clipper.rectclip.cpp
-    ${WOOD_DIR}/src/joinery_solver/wood_element.cpp
-    ${WOOD_DIR}/src/joinery_solver/wood_main.cpp
-    ${WOOD_DIR}/src/joinery_solver/wood_merge.cpp
+    ${WOOD_DIR}/src/joinery_solver/wood_assign.cpp
+    ${WOOD_DIR}/src/joinery_solver/wood_config.cpp
+    ${WOOD_DIR}/src/joinery_solver/wood_element_beam.cpp
+    ${WOOD_DIR}/src/joinery_solver/wood_element_block.cpp
+    ${WOOD_DIR}/src/joinery_solver/wood_element_column.cpp
+    ${WOOD_DIR}/src/joinery_solver/wood_element_plate.cpp
+    ${WOOD_DIR}/src/joinery_solver/wood_face_to_face.cpp
+    ${WOOD_DIR}/src/joinery_solver/wood_face_to_face_contact.cpp
+    ${WOOD_DIR}/src/joinery_solver/wood_face_to_face_element.cpp
     ${WOOD_DIR}/src/joinery_solver/wood_joint.cpp
     ${WOOD_DIR}/src/joinery_solver/wood_joint_detection.cpp
-    ${WOOD_DIR}/src/joinery_solver/wood_face_to_face.cpp
-    ${WOOD_DIR}/src/joinery_solver/wood_assign.cpp
-    ${WOOD_DIR}/src/joinery_solver/wood_globals.cpp
-    ${WOOD_DIR}/src/joinery_solver/wood_internal.cpp
-    ${WOOD_DIR}/src/joinery_solver/wood_beams.cpp
+    ${WOOD_DIR}/src/joinery_solver/wood_joint_json.cpp
+    ${WOOD_DIR}/src/joinery_solver/wood_merge_modifier.cpp
+    ${WOOD_DIR}/src/joinery_solver/wood_session.cpp
+    ${WOOD_DIR}/src/joinery_solver/wood_session_interaction.cpp
+    ${WOOD_DIR}/src/joinery_solver/wood_session_joints.cpp
+    ${WOOD_DIR}/src/joinery_solver/wood_three_valence.cpp
 )
 target_include_directories(_joinery_solver PRIVATE ${WOOD_INCLUDES})
 target_link_libraries(_joinery_solver PRIVATE session_core)

@@ -204,16 +204,16 @@ NB_MODULE(_joinery_solver, m) {
             // Initialise all wood globals to their documented defaults.
             // Tests do this via reset_defaults(); without it JOINTS_PARAMETERS_AND_TYPES
             // is an empty vector → JPT[row*3] crashes on first cross/lap joint.
-            wood_session::globals::reset_defaults();
+            wood_session::config::reset_defaults();
             // Optional caller-supplied joint family parameters (21 doubles = 7 families × 3).
             // When provided, overrides the reset_defaults() values.
             if (joint_params.size() == 21)
-                wood_session::globals::JOINTS_PARAMETERS_AND_TYPES = joint_params;
+                wood_session::config::JOINTS_PARAMETERS_AND_TYPES = joint_params;
             // Optional joint volume extension: [width, height, length] in mm.
             if (joint_volume_ext.size() >= 3) {
-                wood_session::globals::JOINT_VOLUME_EXTENSION[0] = joint_volume_ext[0];
-                wood_session::globals::JOINT_VOLUME_EXTENSION[1] = joint_volume_ext[1];
-                wood_session::globals::JOINT_VOLUME_EXTENSION[2] = joint_volume_ext[2];
+                wood_session::config::JOINT_VOLUME_EXTENSION[0] = joint_volume_ext[0];
+                wood_session::config::JOINT_VOLUME_EXTENSION[1] = joint_volume_ext[1];
+                wood_session::config::JOINT_VOLUME_EXTENSION[2] = joint_volume_ext[2];
             }
             // Tighten cross-joint endpoint rejection threshold: default 0.01 (0.1 mm)
             // can reject valid crossings for off-centre connectors (edge_divisions > 1).

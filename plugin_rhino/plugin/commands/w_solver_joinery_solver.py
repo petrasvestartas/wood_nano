@@ -26,7 +26,7 @@ from session_rhino.rhino_ui import (
 # RHINO UI HELPERS — joint parameter form, layer/object management
 # =============================================================================
 
-# mirrors wood_globals.cpp reset_defaults
+# mirrors wood_config.cpp reset_defaults
 _JPT_DEFAULTS: list[float] = [
     300, 0.5,  3,    # 0  ss_e_ip  — SIDE-TO-SIDE IN-PLANE       (types 1-9)
     450, 0.64, 15,   # 1  ss_e_op  — SIDE-TO-SIDE OUT-OF-PLANE   (types 10-19)
