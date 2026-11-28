@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from session_py.mesh import Mesh
+from laika_py.mesh import Mesh
 
 from wood_nano._diamond_mesh import (
     make_default_diamond_mesh,

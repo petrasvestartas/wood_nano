@@ -45,7 +45,7 @@ also discards the fetched protobuf/abseil, so the next build is slow again).
 ```bash
 uv run python -c "import wood_nano; print(wood_nano.__version__)"
 uv run pytest
-uv run python examples_session_py/<script>.py
+uv run python examples_laika_py/<script>.py
 ```
 
 ## Where the C++ comes from
@@ -55,9 +55,9 @@ uv run python examples_session_py/<script>.py
 | Dependency | Resolution |
 |---|---|
 | `wood` | the sibling checkout `../wood` when `../wood/src/joinery_solver/wood_main.cpp` exists; otherwise a clone of `petrasvestartas/wood@main`. |
-| `session_cpp` | `-DSESSION_CPP_LOCAL=<dir>` / the `SESSION_CPP_LOCAL` environment variable; then the sibling `../session_cpp` (a checkout or a symlink to one); otherwise a clone of `petrasvestartas/session_cpp@main`. Same order as `wood/CMakeLists.txt`. |
+| `laika_cpp` | `-DSESSION_CPP_LOCAL=<dir>` / the `SESSION_CPP_LOCAL` environment variable; then the sibling `../laika_cpp` (a checkout or a symlink to one); otherwise a clone of `petrasvestartas/laika_cpp@main`. Same order as `wood/CMakeLists.txt`. |
 
-Because this repo sits in `wood_project/` next to `wood/` and `session_cpp/`, **your local
+Because this repo sits in `wood_project/` next to `wood/` and `laika_cpp/`, **your local
 checkouts are what get compiled** - edits there appear here after a rebuild, and `wood` and
 `wood_nano` always compile the same kernel. Move the folders apart and you silently switch
 to the GitHub `main` clones instead. `../README.md` has the one-command update

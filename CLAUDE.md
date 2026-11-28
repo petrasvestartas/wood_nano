@@ -4,18 +4,18 @@
 
 **All computation must happen in C++.** The Python layer (`src/wood_nano/*.py`) is
 pure data transfer: it converts inputs to the C++ binding format, calls the C++
-function, and converts the output to `session_py` types. Never implement
+function, and converts the output to `laika_py` types. Never implement
 geometry, math, or algorithms in Python.
 
 ## Workflow for adding a new function
 
 1. Implement the algorithm in `src/_translation_shell.cpp` (or a new `src/_<name>.cpp`)
-   as a `NB_MODULE` function using pure STL — no session_cpp `.cpp` files, no protobuf.
+   as a `NB_MODULE` function using pure STL — no laika_cpp `.cpp` files, no protobuf.
 2. Add the nanobind module to `CMakeLists.txt` with `nanobind_add_module`.
 3. Write a thin Python wrapper in `src/wood_nano/<name>.py` that:
-   - Accepts `session_py` types or raw lists
+   - Accepts `laika_py` types or raw lists
    - Calls the C++ binding
-   - Returns `session_py` types
+   - Returns `laika_py` types
 4. Export the wrapper from `src/wood_nano/__init__.py`.
 5. After rebuilding, copy the new plain `.pyd` files to `src/wood_nano/` (see below).
 
@@ -43,7 +43,7 @@ No manual file copying or `.pth` creation is needed.
 ```bash
 uv sync                                    # creates venv, installs all deps
 uv pip install --no-build-isolation -e .   # build C++ + editable install
-uv run python examples_session_py/solver/joinery_solver_translation_shell.py
+uv run python examples_laika_py/solver/joinery_solver_translation_shell.py
 ```
 
 `uv sync` uses Python 3.13 (see `.python-version`). Python 3.13 is pinned to
@@ -58,11 +58,11 @@ through the guard, which applies a wall-clock timeout, a kernel-enforced memory
 cap, and a one-at-a-time check:
 
 ```bash
-tools/run_guarded.sh -t 10 -m 4 -- uv run python examples_session_py/solver/joinery_solver_datasets.py
+tools/run_guarded.sh -t 10 -m 4 -- uv run python examples_laika_py/solver/joinery_solver_datasets.py
 ```
 ```powershell
 tools/run_guarded.ps1 -FilePath .venv/Scripts/python.exe `
-    -Arguments 'examples_session_py/solver/joinery_solver_datasets.py' `
+    -Arguments 'examples_laika_py/solver/joinery_solver_datasets.py' `
     -TimeoutMinutes 10 -MemoryLimitGB 4
 ```
 

@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from session_py.mesh import Mesh
-from session_py.point import Point
-from session_py.polyline import Polyline
+from laika_py.mesh import Mesh
+from laika_py.point import Point
+from laika_py.polyline import Polyline
 
 from . import _wood_element
 
@@ -52,7 +52,7 @@ def _to_mesh(r: dict) -> Mesh:
 
 
 class WoodElement:
-    """session_py type adapter for C++ wood_session::WoodElement."""
+    """laika_py type adapter for C++ wood_session::WoodElement."""
 
     def __init__(self, cpp_el: _wood_element.WoodElement):
         self._el = cpp_el
@@ -75,7 +75,7 @@ class WoodElement:
     def loft_mesh_unwelded(self) -> dict:
         """Return loft mesh with per-face vertex copies (flat shading), computed in C++.
 
-        Returns the raw C++ dict (vertices, faces, face_tris) — bypasses session_py.Mesh
+        Returns the raw C++ dict (vertices, faces, face_tris) — bypasses laika_py.Mesh
         so PlateTopology.add_plate can convert directly to Rhino.Geometry.Mesh via
         session_rhino.rhino_mesh.to_rhino_from_dict, skipping one _to_mesh round-trip.
         """

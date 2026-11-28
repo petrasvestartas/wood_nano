@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from session_py import Polyline
-from session_py.mesh import Mesh
+from laika_py import Polyline
+from laika_py.mesh import Mesh
 
 from wood_nano._reflex_fold import make_reflex_fold, make_default_reflex_fold
 from wood_nano.wood_element import WoodElement, _to_mesh
@@ -18,9 +18,9 @@ def reflex_fold_elements(
 
     Parameters
     ----------
-    cross_section : session_py.Polyline, optional
+    cross_section : laika_py.Polyline, optional
         Cross-section curve. None = C++ built-in fold geometry.
-    profile : session_py.Polyline, optional
+    profile : laika_py.Polyline, optional
         Sweep path. None = C++ built-in fold geometry.
     chamfer : float
         Miter offset distance applied to both faces of each plate.
@@ -30,7 +30,7 @@ def reflex_fold_elements(
 
     Returns
     -------
-    tuple[session_py.Mesh, list[WoodElement]]
+    tuple[laika_py.Mesh, list[WoodElement]]
     """
     if cross_section is None and profile is None:
         rf = make_default_reflex_fold(

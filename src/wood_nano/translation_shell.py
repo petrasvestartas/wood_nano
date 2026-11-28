@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from session_py import Polyline
-from session_py.mesh import Mesh
+from laika_py import Polyline
+from laika_py.mesh import Mesh
 
 from wood_nano._translation_shell import make_translation_shell, make_default_translation_shell
 from wood_nano.wood_element import WoodElement, _to_mesh
@@ -18,9 +18,9 @@ def translation_shell_elements(
 
     Parameters
     ----------
-    cross_section : session_py.Polyline, optional
+    cross_section : laika_py.Polyline, optional
         Cross-section curve. None = C++ built-in arch.
-    profile : session_py.Polyline, optional
+    profile : laika_py.Polyline, optional
         Sweep path. None = C++ built-in arch.
     chamfer : float
         Chamfer cut distance. 0 = no chamfer.
@@ -30,7 +30,7 @@ def translation_shell_elements(
 
     Returns
     -------
-    tuple[session_py.Mesh, list[WoodElement]]
+    tuple[laika_py.Mesh, list[WoodElement]]
     """
     if cross_section is None and profile is None:
         ts = make_default_translation_shell(

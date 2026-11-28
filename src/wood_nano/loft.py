@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from session_py.mesh import Mesh
-from session_py.polyline import Polyline
+from laika_py.mesh import Mesh
+from laika_py.polyline import Polyline
 
 from . import _joinery_solver
 from .wood_element import _to_mesh
@@ -13,7 +13,7 @@ def loft(polylines0: list[Polyline], polylines1: list[Polyline]) -> Mesh:
     polylines0 / polylines1 : list of Polyline
         Index 0 = outer boundary, indices 1+ = holes.
 
-    Returns a session_py Mesh.
+    Returns a laika_py Mesh.
     """
     def _pts(pl):
         pts = pl.get_points() if hasattr(pl, "get_points") else list(pl)

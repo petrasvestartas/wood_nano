@@ -45,7 +45,7 @@ elems, joints = joinery_solver_elements(
 )
 
 # Print connectivity table
-# jt.area is a session_py.Polyline; get_points() returns the point list
+# jt.area is a laika_py.Polyline; get_points() returns the point list
 print(f"{'idx':>4}  {'el_a':>5}  {'el_b':>5}  {'type':>5}  {'area_pts':>8}  family")
 print("-" * 72)
 for idx, jt in enumerate(joints):

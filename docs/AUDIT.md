@@ -4,7 +4,7 @@ Eight parallel audits covered the full stack: the wood joinery kernel
 (`wood/src/joinery_solver`, ~7300 lines), the template generators
 (`wood/src/templates` + `wood_chevron.h`, ~3300), the nanobind binding layer
 (`wood_nano/src/_*.cpp`, ~2200), both Python layers (~2700), a dedicated
-deep-dive on plate interface detection, and a wood↔session_cpp integration
+deep-dive on plate interface detection, and a wood↔laika_cpp integration
 review. 127 findings were reported; each was re-verified against the code
 before any fix. Two proposed fixes were **rejected by verification** (see
 "Reverted" below) — the dataset byte-parity harness caught both.
@@ -95,7 +95,7 @@ before any fix. Two proposed fixes were **rejected by verification** (see
 - **Lazy loft** (biggest win): `solve_joinery` eagerly lofted + dict-converted
   every element's mesh — 63% of the whole solve on the benchmark note's
   numbers — while the compas_wood adapter (separate repo) discarded it. `include_loft_mesh=False`
-  default; the session_py wrapper lofts lazily in C++ on first
+  default; the laika_py wrapper lofts lazily in C++ on first
   `loft_mesh()` call (same rings, same order); featureless elements keep the
   cheap eager prism loft the lazy path can't reconstruct.
 - **`/Os` wheels**: nanobind applies minimum-size optimization to ALL module
@@ -137,7 +137,7 @@ before any fix. Two proposed fixes were **rejected by verification** (see
 
 ## Fixed in the follow-up wave (2026-08-27, second pass)
 
-- **D1/D2** (session_cpp `Intersection::polyline_plane[_to_line]`): a polyline
+- **D1/D2** (laika_cpp `Intersection::polyline_plane[_to_line]`): a polyline
   crossing the plane exactly THROUGH a vertex now emits that vertex once
   instead of dropping both adjacent segments (false-negative joints on tidy
   axis-aligned data); >2 crossings now select the extreme pair instead of an
@@ -160,7 +160,7 @@ before any fix. Two proposed fixes were **rejected by verification** (see
 - **J13**: the merge stage's sorted container stores raw point runs — no more
   flat-coords copy per insert, no heap Polyline per surviving vertex, no
   out-of-line Point construction per concatenated vertex.
-- **S6 (traceability half)**: wheels now embed the wood + session_cpp git SHAs
+- **S6 (traceability half)**: wheels now embed the wood + laika_cpp git SHAs
   (`wood_nano.__wood_sha__` / `__session_sha__`), so a wheel can always say
   which kernel it was built from. Pinning proper remains a policy decision.
 - **Yak release tooling**: `tools/release_yak.ps1` (bump → RhinoCode build →
@@ -179,10 +179,10 @@ Re-triaged in this wave:
 
 ## Deferred (flagged, not fixed) — with reasons
 
-- **D1/D2** (session_cpp `polyline_plane_to_line`): first-two-crossings chord
+- **D1/D2** (laika_cpp `polyline_plane_to_line`): first-two-crossings chord
   + vertex-on-plane skip can drop legitimate side-side joints (patch not
   straddling the mid-plane / crossing through a vertex). Fix belongs in
-  session_cpp with its own test corpus.
+  laika_cpp with its own test corpus.
 - **D5**: one joint per element pair / first boolean region only —
   multi-patch contacts under-jointed. Needs `joints_map` multi-joint keying;
   a feature, not a patch.
@@ -203,13 +203,13 @@ Re-triaged in this wave:
   vertex_index, property recompute, int casts, merge copies, chevron scan,
   NURBS re-evaluation, shared rtree).
 - **S2/S3** (session integration): wood-semantics helpers stranded in
-  session_cpp (`Line::scale` extend-and-flip is one upstream "fix" away from
+  laika_cpp (`Line::scale` extend-and-flip is one upstream "fix" away from
   breaking wood); two competing face-to-face detectors. Needs a
   cross-repo decision.
-- **S6**: all three repos float on `GIT_TAG main` — pin a session_cpp SHA in
-  both consumers + a reverse-dependency CI job in session_cpp.
-- **S7 (second half)**: LTO across the session_core boundary needs `/GL` in
-  session_cpp's CMake.
+- **S6**: all three repos float on `GIT_TAG main` — pin a laika_cpp SHA in
+  both consumers + a reverse-dependency CI job in laika_cpp.
+- **S7 (second half)**: LTO across the laika_core boundary needs `/GL` in
+  laika_cpp's CMake.
 - **wood_chevron.h extras** (T10/T11/T16): left out of the working tree
   because the file carries uncommitted user WIP; only the two memory-safety
   fixes (T2/T20) were applied there.

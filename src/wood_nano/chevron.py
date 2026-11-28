@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from session_py.mesh import Mesh
+from laika_py.mesh import Mesh
 
 from wood_nano._chevron import make_chevron_annen, make_chevron_nurbs, make_default_chevron
 from wood_nano.wood_element import WoodElement, _to_mesh

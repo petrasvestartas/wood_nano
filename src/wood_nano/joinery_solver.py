@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from session_py.mesh import Mesh
-from session_py.point import Point
-from session_py.polyline import Polyline
+from laika_py.mesh import Mesh
+from laika_py.point import Point
+from laika_py.polyline import Polyline
 
 from wood_nano import _joinery_solver
 from wood_nano.wood_element import _to_mesh, _to_polyline
@@ -117,7 +117,7 @@ def joinery_solver_elements(
     Parameters
     ----------
     bottom_polylines : list
-        Bottom outline for each plate.  Each entry is either a session_py.Polyline
+        Bottom outline for each plate.  Each entry is either a laika_py.Polyline
         or a list of [x, y, z] point triples.
     top_polylines : list
         Top outline for each plate.  Same length as bottom_polylines.
@@ -144,11 +144,11 @@ def joinery_solver_elements(
         )
 
     def _to_pts(pl) -> list:
-        """Accept session_py.Polyline or a raw list of [x,y,z].
+        """Accept laika_py.Polyline or a raw list of [x,y,z].
         Each point must be a tuple so nanobind can coerce it to std::array<double,3>.
         """
         if hasattr(pl, "coords"):
-            # session_py.Polyline: coords is a flat [x0,y0,z0, x1,y1,z1, ...]
+            # laika_py.Polyline: coords is a flat [x0,y0,z0, x1,y1,z1, ...]
             c = pl.coords
             return [(float(c[i]), float(c[i+1]), float(c[i+2]))
                     for i in range(0, len(c), 3)]

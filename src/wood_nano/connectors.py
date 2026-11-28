@@ -1,9 +1,9 @@
 from __future__ import annotations
 
-from session_py.plane import Plane
-from session_py.point import Point
-from session_py.polyline import Polyline
-from session_py.vector import Vector
+from laika_py.plane import Plane
+from laika_py.point import Point
+from laika_py.polyline import Polyline
+from laika_py.vector import Vector
 
 from wood_nano._connectors import make_default_vda_mesh, make_vda_mesh
 

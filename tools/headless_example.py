@@ -21,7 +21,7 @@ try:
 
     Viewer.show = lambda self, *args, **kwargs: print("[viewer.show() stubbed]")
 except ImportError:
-    pass  # session_py examples do not use the viewer
+    pass  # laika_py examples do not use the viewer
 
 # The examples run at top level with no main guard, and some read sys.argv.
 sys.argv = [str(script), *extra]

@@ -1,5 +1,5 @@
-from session_py.mesh import Mesh
-from session_py.polyline import Polyline
+from laika_py.mesh import Mesh
+from laika_py.polyline import Polyline
 from wood_nano import reciprocal_move_elements, reciprocal_move_elements_from_mesh
 
 # default sinusoidal dome

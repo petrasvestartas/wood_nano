@@ -1,6 +1,6 @@
-from session_py.mesh import Mesh
-from session_py.point import Point
-from session_py.polyline import Polyline
+from laika_py.mesh import Mesh
+from laika_py.point import Point
+from laika_py.polyline import Polyline
 from wood_nano import translation_shell_elements
 from wood_nano.wood_element import WoodElement
 

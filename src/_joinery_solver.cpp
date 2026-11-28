@@ -149,7 +149,7 @@ NB_MODULE(_joinery_solver, m) {
             // Consistent winding + outward normals HERE, so the compas_wood
             // adapter (separate repo) could drop its pure-Python
             // unify_cycles/centroid-flip pass (3 full-mesh Python traversals
-            // per element) and the session_py layer stops shipping
+            // per element) and the laika_py layer stops shipping
             // mixed-winding lofts to viewers.
             lm.unify_winding();
             lm.orient_outward();

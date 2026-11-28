@@ -1,4 +1,4 @@
-from session_py.mesh import Mesh
+from laika_py.mesh import Mesh
 from wood_nano import translation_shell_elements
 from wood_nano.wood_element import WoodElement
 

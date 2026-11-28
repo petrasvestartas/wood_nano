@@ -30,8 +30,8 @@ wood_nano/
 │   │                                        _translation_shell, _chevron, _connectors, _datasets, ...
 │   └── wood_nano/
 │       ├── __init__.py                   ← re-exports all public API
-│       └── <name>.py                     ← thin wrapper per module: session_py types in and out
-├── examples_session_py/                  ← main_hello.py, solver/, templates/ (mirror wood/examples)
+│       └── <name>.py                     ← thin wrapper per module: laika_py types in and out
+├── examples_laika_py/                  ← main_hello.py, solver/, templates/ (mirror wood/examples)
 ├── plugin_rhino/                         ← Rhino/Grasshopper plugin (yak), built by tools/*.ps1
 └── tools/                                ← run_guarded, example runners, release scripts
 ```
@@ -51,11 +51,11 @@ uv sync
 uv pip install --no-build-isolation -e .
 
 # Run example
-uv run python examples_session_py/templates/translation_shell.py
+uv run python examples_laika_py/templates/translation_shell.py
 
 # Run all examples as smoke test
-uv run python examples_session_py/main_hello.py
-uv run python examples_session_py/templates/translation_shell.py
+uv run python examples_laika_py/main_hello.py
+uv run python examples_laika_py/templates/translation_shell.py
 ```
 
 **Why --no-build-isolation:** scikit-build-core must reuse the pre-installed nanobind CMake
@@ -67,19 +67,19 @@ which may fail or conflict with the system nanobind used at runtime.
 ## Architecture Constraints
 
 ### NO protobuf
-`session_cpp/src/mesh.cpp` unconditionally `#include`s `.pb.h` protobuf headers.
+`laika_cpp/src/mesh.cpp` unconditionally `#include`s `.pb.h` protobuf headers.
 `miter_contours()` lives in `mesh.cpp`. Therefore:
 
-- **NEVER** `add_subdirectory(session_cpp)` in CMakeLists.txt
+- **NEVER** `add_subdirectory(laika_cpp)` in CMakeLists.txt
 - **NEVER** `LINK_PROTOBUF()` in CMakeLists.txt
-- **NEVER** compile session_cpp `.cpp` files (headers are fine)
-- **NEVER** compile wood `WOOD_SOURCES` (also pull in session_cpp implementations)
+- **NEVER** compile laika_cpp `.cpp` files (headers are fine)
+- **NEVER** compile wood `WOOD_SOURCES` (also pull in laika_cpp implementations)
 
 All modules must be pure STL + nanobind only.
 
 ### Phase 2 — miter_contours / WoodElement
 Deferred. To add plate elements (bottom/top outlines per quad face):
-- Option A: add `#ifdef SESSION_NO_PROTOBUF` guard in `session_cpp/src/mesh.cpp`
+- Option A: add `#ifdef SESSION_NO_PROTOBUF` guard in `laika_cpp/src/mesh.cpp`
 - Option B: reimplement `miter_contours` standalone in wood_nano (pure geometry math)
 - Option C: accept protobuf dependency for a dedicated `_wood_element` module
 
@@ -156,7 +156,7 @@ from wood_nano.<name> import <function_name>
 __all__ += ["<function_name>"]
 ```
 
-### Step 6 — Create `examples_session_py/templates/<name>.py`
+### Step 6 — Create `examples_laika_py/templates/<name>.py`
 
 Mirror the structure of `../wood/examples/templates/main_<name>.cpp`:
 1. Default construction / call
@@ -167,7 +167,7 @@ Mirror the structure of `../wood/examples/templates/main_<name>.cpp`:
 
 ```bash
 uv pip install --no-build-isolation -e .
-uv run python examples_session_py/templates/<name>.py
+uv run python examples_laika_py/templates/<name>.py
 ```
 
 ---

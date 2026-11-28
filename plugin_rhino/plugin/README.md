@@ -16,7 +16,7 @@ Rhino 8 plugin that exposes `wood_nano` timber joinery templates and the joinery
 
 ## First-time setup
 
-Run `w_install` in the Rhino command bar.  This upgrades `wood-nano` from PyPI into the `wood_nano` virtual environment.  No other packages are required — `session_py` is bundled inside the `wood-nano` wheel.
+Run `w_install` in the Rhino command bar.  This upgrades `wood-nano` from PyPI into the `wood_nano` virtual environment.  No other packages are required — `laika_py` is bundled inside the `wood-nano` wheel.
 
 ## Commands
 

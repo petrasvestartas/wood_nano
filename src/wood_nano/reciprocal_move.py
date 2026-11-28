@@ -2,9 +2,9 @@ from __future__ import annotations
 
 from typing import Any
 
-from session_py.mesh import Mesh
-from session_py.point import Point
-from session_py.polyline import Polyline
+from laika_py.mesh import Mesh
+from laika_py.point import Point
+from laika_py.polyline import Polyline
 
 from wood_nano import _reciprocal_move
 from wood_nano._reciprocal_move import (

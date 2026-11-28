@@ -33,8 +33,8 @@ import System
 import Rhino
 import scriptcontext as sc
 
-from session_py.mesh import Mesh
-from session_py.polyline import Polyline
+from laika_py.mesh import Mesh
+from laika_py.polyline import Polyline
 
 from session_rhino.rhino_polyline import to_rhino as _pl_to_rhino
 from session_rhino.rhino_mesh import to_rhino as _mesh_to_rhino
@@ -81,15 +81,15 @@ class PlateTopology:
         ----------
         plate_id : int
             Zero-based plate index.
-        bottom : session_py.Polyline
+        bottom : laika_py.Polyline
             Bottom outline polyline.
-        top : session_py.Polyline
+        top : laika_py.Polyline
             Top outline polyline.
-        mesh : session_py.Mesh
+        mesh : laika_py.Mesh
             Loft mesh between bottom and top.
-        holes_bot : list[session_py.Polyline] or None
+        holes_bot : list[laika_py.Polyline] or None
             Per-hole bottom outline polylines.  None = no holes.
-        holes_top : list[session_py.Polyline] or None
+        holes_top : list[laika_py.Polyline] or None
             Per-hole top outline polylines.  Same length as holes_bot.
         plate_type : str, optional
             Logical type tag stored as UserString ``plate_type`` (default ``"plate"``).

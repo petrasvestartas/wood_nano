@@ -26,7 +26,7 @@ $guard   = Join-Path $PSScriptRoot 'run_guarded.ps1'
 $headless= Join-Path $PSScriptRoot 'headless_example.py'
 
 $examples = @(
-    Get-ChildItem -Path (Join-Path $root 'examples_session_py') -Filter '*.py' -Recurse
+    Get-ChildItem -Path (Join-Path $root 'examples_laika_py') -Filter '*.py' -Recurse
 ) | Sort-Object FullName
 
 Write-Host ("Running {0} examples, one at a time, {1} min / {2} GB each.`n" -f $examples.Count, $TimeoutMinutes, $MemoryLimitGB)
