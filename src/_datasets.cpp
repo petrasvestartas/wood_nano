@@ -9,7 +9,7 @@
 #include <tuple>
 #include <vector>
 
-// nlohmann/json is provided transitively via session_core's PUBLIC include dirs
+// nlohmann/json is provided transitively via laika_core's PUBLIC include dirs
 #include "json.h"
 
 namespace nb = nanobind;

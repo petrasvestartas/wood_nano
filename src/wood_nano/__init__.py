@@ -1,6 +1,6 @@
 __version__ = "1.0.31"
 
-# Kernel provenance: the git SHAs of the wood and session_cpp checkouts this
+# Kernel provenance: the git SHAs of the wood and laika_cpp checkouts this
 # build compiled against (all repos track `main`, so the wood_nano version
 # alone does not identify the kernel). "unknown" outside a git build.
 try:

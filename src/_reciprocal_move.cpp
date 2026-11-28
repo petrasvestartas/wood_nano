@@ -167,7 +167,7 @@ static ReciprocalMove build_from_mesh_data(
 /// Unwelded (per-face vertex copies, flat shading) dict of a mesh, computed
 /// in C++. The Python path used to round-trip every beam across the boundary
 /// three times: mesh_to_dict -> Python lists -> unweld_mesh_dict -> dict.
-static nb::dict mesh_to_dict_unwelded(const session_cpp::Mesh& mesh)
+static nb::dict mesh_to_dict_unwelded(const laika_cpp::Mesh& mesh)
 {
     auto [pts, faces_sz] = mesh.to_vertices_and_faces();
 

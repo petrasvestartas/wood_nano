@@ -10,7 +10,7 @@
 
 namespace nb = nanobind;
 using namespace nb::literals;
-using namespace session_cpp;
+using namespace laika_cpp;
 
 using Pt3 = std::array<double, 3>;
 using Pts = std::vector<Pt3>;

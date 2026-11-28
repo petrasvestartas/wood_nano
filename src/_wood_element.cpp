@@ -112,7 +112,7 @@ static nb::dict unweld_mesh_dict_impl(
     return out;
 }
 
-static Pts polyline_to_pts(const session_cpp::Polyline& pl)
+static Pts polyline_to_pts(const laika_cpp::Polyline& pl)
 {
     Pts pts;
     for (size_t i = 0; i < pl.point_count(); ++i)
@@ -173,7 +173,7 @@ static nb::dict unweld_pts_and_faces(
     return out;
 }
 
-static nb::dict mesh_to_dict(const session_cpp::Mesh& mesh)
+static nb::dict mesh_to_dict(const laika_cpp::Mesh& mesh)
 {
     auto [pts, faces] = mesh.to_vertices_and_faces();
     size_t nv = pts.size();
@@ -216,7 +216,7 @@ NB_MODULE(_wood_element, m) {
             lm.unify_winding();
             lm.orient_outward();
             auto [session_pts, faces_sz] = lm.to_vertices_and_faces();
-            // Convert session_cpp::Point → Pt3 and size_t → int
+            // Convert laika_cpp::Point → Pt3 and size_t → int
             Pts pts;
             pts.reserve(session_pts.size());
             for (const auto& p : session_pts)

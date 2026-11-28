@@ -124,7 +124,7 @@ static void filter_boundary_beams(ReciprocalRotation& rb)
 
     // Count faces per undirected edge in ONE pass over the faces.
     // edge_faces() scans every face on every call, so calling it per edge was
-    // O(E*F) - session_cpp's own naked_edges comment warns against exactly
+    // O(E*F) - laika_cpp's own naked_edges comment warns against exactly
     // that. At the 100x100 divisions the surface constructor accepts, the old
     // loop did ~8e8 comparisons; this map is O(E).
     std::map<std::pair<size_t,size_t>, int> edge_face_count;
@@ -212,7 +212,7 @@ static ReciprocalRotation build_from_mesh_data(
 /// Unwelded (per-face vertex copies, flat shading) dict of a mesh, computed
 /// in C++. The Python path used to round-trip every beam across the boundary
 /// three times: mesh_to_dict -> Python lists -> unweld_mesh_dict -> dict.
-static nb::dict mesh_to_dict_unwelded(const session_cpp::Mesh& mesh)
+static nb::dict mesh_to_dict_unwelded(const laika_cpp::Mesh& mesh)
 {
     auto [pts, faces_sz] = mesh.to_vertices_and_faces();
 

@@ -14,15 +14,15 @@ using namespace nb::literals;
 using Pt3 = std::array<double, 3>;
 using Pts = std::vector<Pt3>;
 
-static session_cpp::Polyline pts_to_polyline(const Pts& pts)
+static laika_cpp::Polyline pts_to_polyline(const Pts& pts)
 {
-    std::vector<session_cpp::Point> p;
+    std::vector<laika_cpp::Point> p;
     p.reserve(pts.size());
     for (const auto& v : pts) p.emplace_back(v[0], v[1], v[2]);
-    return session_cpp::Polyline(p);
+    return laika_cpp::Polyline(p);
 }
 
-static nb::list polyline_to_list(const session_cpp::Polyline& pl)
+static nb::list polyline_to_list(const laika_cpp::Polyline& pl)
 {
     nb::list out;
     for (size_t i = 0; i < pl.point_count(); ++i) {
@@ -35,7 +35,7 @@ static nb::list polyline_to_list(const session_cpp::Polyline& pl)
     return out;
 }
 
-static nb::dict mesh_to_dict(const session_cpp::Mesh& mesh)
+static nb::dict mesh_to_dict(const laika_cpp::Mesh& mesh)
 {
     // Build the vertex-key -> sequential-index map ONCE. It used to be built
     // twice per mesh on the hot path: once inside to_vertices_and_faces and
@@ -140,12 +140,12 @@ NB_MODULE(_joinery_solver, m) {
         [](const std::vector<Pts>& polylines0,
            const std::vector<Pts>& polylines1) -> nb::dict
         {
-            std::vector<session_cpp::Polyline> bot, top;
+            std::vector<laika_cpp::Polyline> bot, top;
             bot.reserve(polylines0.size());
             for (const auto& pts : polylines0) bot.push_back(pts_to_polyline(pts));
             top.reserve(polylines1.size());
             for (const auto& pts : polylines1) top.push_back(pts_to_polyline(pts));
-            session_cpp::Mesh lm = session_cpp::Mesh::loft(bot, top);
+            laika_cpp::Mesh lm = laika_cpp::Mesh::loft(bot, top);
             // Consistent winding + outward normals HERE, so the compas_wood
             // adapter (separate repo) could drop its pure-Python
             // unify_cycles/centroid-flip pass (3 full-mesh Python traversals
@@ -193,8 +193,8 @@ NB_MODULE(_joinery_solver, m) {
             // reporting). The GIL is reacquired automatically when the scope
             // exits, including on exceptions.
             std::vector<wood_session::WoodElement> elements;
-            std::vector<session_cpp::Polyline> elem_outer_bots, elem_outer_tops;
-            std::vector<std::vector<session_cpp::Polyline>> elem_hole_bots, elem_hole_tops;
+            std::vector<laika_cpp::Polyline> elem_outer_bots, elem_outer_tops;
+            std::vector<std::vector<laika_cpp::Polyline>> elem_hole_bots, elem_hole_tops;
             std::vector<wood_session::WoodJoint> joints;
             static std::mutex solve_mutex;
             {
@@ -232,7 +232,7 @@ NB_MODULE(_joinery_solver, m) {
                 elements.emplace_back(bot_pl, top_pl);
                 elem_outer_bots.push_back(std::move(bot_pl));
                 elem_outer_tops.push_back(std::move(top_pl));
-                std::vector<session_cpp::Polyline> hbots, htops;
+                std::vector<laika_cpp::Polyline> hbots, htops;
                 for (size_t hi = 2; hi + 1 < pair.size(); hi += 2) {
                     hbots.push_back(pts_to_polyline(pair[hi]));
                     htops.push_back(pts_to_polyline(pair[hi + 1]));
@@ -359,8 +359,8 @@ NB_MODULE(_joinery_solver, m) {
                     // whose start vertex sits mid-edge, or an open triangle
                     // where bot[n-2] == bot[1] — leaving the element with the
                     // zero insertion vector this fallback exists to prevent.
-                    session_cpp::Vector n =
-                        session_cpp::Vector::average_normal(bot.get_points());
+                    laika_cpp::Vector n =
+                        laika_cpp::Vector::average_normal(bot.get_points());
                     double nx = n[0], ny = n[1], nz = n[2];
                     double len = std::sqrt(nx*nx + ny*ny + nz*nz);
                     if (len < 1e-10) continue;
@@ -457,15 +457,15 @@ NB_MODULE(_joinery_solver, m) {
                 // a hand-rolled prism loft of the base plates. That one is
                 // cheap (no CDT), so keep computing it eagerly.
                 if (include_loft_mesh) {
-                    session_cpp::Mesh lm;
+                    laika_cpp::Mesh lm;
                     if (!e.features.top.empty() && !e.features.bottom.empty())
-                        lm = session_cpp::Mesh::loft(e.features.top, e.features.bottom);
+                        lm = laika_cpp::Mesh::loft(e.features.top, e.features.bottom);
                     if (lm.vertex.empty()) lm = e.loft_mesh();
                     lm.unify_winding();
                     lm.orient_outward();
                     ed["loft_mesh"] = mesh_to_dict(lm);
                 } else if (e.features.top.empty() || e.features.bottom.empty()) {
-                    session_cpp::Mesh lm = e.loft_mesh();
+                    laika_cpp::Mesh lm = e.loft_mesh();
                     lm.unify_winding();
                     lm.orient_outward();
                     ed["loft_mesh"] = mesh_to_dict(lm);
